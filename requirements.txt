@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+geopy
+timezonefinder
+pydantic
+skyfield
+matplotlib
+numpy
+requests
