@@ -46,11 +46,20 @@ class ChartRequest(BaseModel):
 
 
 def resolve_location_and_utc(date_str: str, time_str: str, location_str: str):
-    loc = geolocator.geocode(location_str, timeout=10)
-    if not loc:
+    import requests
+
+    geo_res = requests.get(
+        "https://geocoding-api.open-meteo.com/v1/search",
+        params={"name": location_str, "count": 1, "language": "en", "format": "json"},
+        timeout=10,
+    ).json()
+
+    if not geo_res.get("results"):
         raise HTTPException(status_code=400, detail=f"Could not find location: {location_str}")
 
-    lat, lon = loc.latitude, loc.longitude
+    top = geo_res["results"][0]
+    lat, lon = top["latitude"], top["longitude"]
+
     tz_name = tf.timezone_at(lat=lat, lng=lon)
     if not tz_name:
         raise HTTPException(status_code=400, detail="Could not determine timezone for that location.")
