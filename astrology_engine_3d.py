@@ -779,9 +779,9 @@ def plot_3d_voronoi_sky_sector(t, records: list[dict], title_name: str, base_nam
 
     fig.subplots_adjust(left=0.04, right=0.99, top=0.89, bottom=0.14)
     add_proprietary_footer(fig)
-    fig.savefig(png_path, dpi=300, facecolor=fig.get_facecolor())
+    fig.savefig(png_path, dpi=150, facecolor=fig.get_facecolor())
     fig.savefig(pdf_path, facecolor=fig.get_facecolor())
-    plt.close(fig)
+    plt.close(all)
     return png_path, pdf_path
 
 
@@ -905,9 +905,9 @@ def plot_3d_draconic_biwheel(t, records: list[dict], nn_lon: float, hub_title: s
 
     fig.tight_layout()
     add_proprietary_footer(fig)
-    fig.savefig(png_path, dpi=300, facecolor=fig.get_facecolor())
+    fig.savefig(png_path, dpi=150, facecolor=fig.get_facecolor())
     fig.savefig(pdf_path, facecolor=fig.get_facecolor())
-    plt.close(fig)
+    plt.close(all)
     return png_path, pdf_path
 
 
